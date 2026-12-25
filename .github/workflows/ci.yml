@@ -21,12 +21,12 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Build
         run: npm run build
         env:
-          # Dummy keys so build does not fail if pages read env at build time
-          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN || 'ci-dummy-token' }}
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY || 'ci-dummy-key' }}
-          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY || 'ci-dummy-key' }}
+          # Build-time placeholders (real keys stay in Vercel / local .env.local)
+          FOOTBALL_DATA_TOKEN: dummy-for-ci
+          API_FOOTBALL_KEY: dummy-for-ci
+          PITCHAPI_KEY: dummy-for-ci
