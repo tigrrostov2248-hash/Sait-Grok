@@ -18,7 +18,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
 
       - name: Install dependencies
         run: npm install
@@ -26,7 +25,6 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Build-time placeholders (real keys stay in Vercel / local .env.local)
           FOOTBALL_DATA_TOKEN: dummy-for-ci
           API_FOOTBALL_KEY: dummy-for-ci
           PITCHAPI_KEY: dummy-for-ci
